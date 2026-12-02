@@ -1,0 +1,87 @@
+{
+  "campaign_rows": 131057,
+  "external_rows": 64294,
+  "external_unique_links": 63654,
+  "matched_receptions": 64308,
+  "matched_unique_links": 63654,
+  "gateway_rows": {
+    "06df": 19152,
+    "015c": 7684,
+    "0172": 7402,
+    "244d": 6757,
+    "08fc": 6420,
+    "090e": 6322,
+    "08d5": 5381,
+    "01c6": 5190
+  },
+  "missing_gateways": [
+    "0917"
+  ],
+  "source_row_itm_equals_egli": 131057,
+  "source_row_itwom_differs_from_itm": 130903,
+  "data_sources": {
+    "samples.csv": [
+      "https://raw.githubusercontent.com/mclab-hbrs/lora-bonn/74d9e29a55eae6ba0909738e9f623f6e7219e902/survey/samples.csv",
+      "0332836a044d8ca2b9b04eb18f48924a5e39724c9fbcea33ec9807e891687841"
+    ],
+    "gateways.csv": [
+      "https://raw.githubusercontent.com/mclab-hbrs/lora-bonn/74d9e29a55eae6ba0909738e9f623f6e7219e902/survey/gateways.csv",
+      "c7b2e2e25ab0e43aab511630579de4adf61cb36cbfd6279129b5bccbab1cd3cc"
+    ],
+    "signalserver.csv": [
+      "https://raw.githubusercontent.com/mclab-hbrs/lora-bonn/74d9e29a55eae6ba0909738e9f623f6e7219e902/survey/signalserver.csv",
+      "174ff9a0f3c347aae271d52520870b5351237bcd7324f0c073c25a74cf6a587d"
+    ],
+    "reduced.csv": [
+      "https://raw.githubusercontent.com/mclab-hbrs/lora-bonn-ml-pathloss/adf73d6adb1d2cd7af5af25be230ba33edf2be5e/src/data/preparation/lora_data_dbscan_reduced_x_y_pl.csv",
+      "e43c307f3ff780f470471015d42d1eff6f10f689a1137a93a69d34f1c3bc3add"
+    ]
+  },
+  "features": {
+    "height": [
+      "antenna_height",
+      "okumura_hata"
+    ],
+    "site": [
+      "antenna_height",
+      "okumura_hata",
+      "gw_latitude",
+      "gw_longitude"
+    ],
+    "angles": [
+      "antenna_height",
+      "okumura_hata",
+      "gw_latitude",
+      "gw_longitude",
+      "sin_bearing",
+      "cos_bearing",
+      "elevation_deg"
+    ],
+    "obstructions": [
+      "antenna_height",
+      "okumura_hata",
+      "gw_latitude",
+      "gw_longitude",
+      "sin_bearing",
+      "cos_bearing",
+      "elevation_deg",
+      "nlos_pixel_ratio",
+      "longest_nlos_sequence",
+      "Rx Antenna height to clear 60% of the first Fresnel zone"
+    ],
+    "both_anchors": [
+      "antenna_height",
+      "okumura_hata",
+      "gw_latitude",
+      "gw_longitude",
+      "sin_bearing",
+      "cos_bearing",
+      "elevation_deg",
+      "nlos_pixel_ratio",
+      "longest_nlos_sequence",
+      "Rx Antenna height to clear 60% of the first Fresnel zone",
+      "itwom"
+    ]
+  },
+  "nlos_features_source_imputation": "upstream fillna(0)"
+}

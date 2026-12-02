@@ -1,0 +1,36 @@
+{
+  "features": [
+    "latitude",
+    "longitude",
+    "log_distance_km",
+    "antenna_height",
+    "okumura_hata"
+  ],
+  "settings": {
+    "hidden_layer_sizes": [
+      32,
+      16
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "learning_rate_init": 0.001,
+    "alpha": 0.0001,
+    "batch_size": 256,
+    "shuffle": true,
+    "early_stopping": false
+  },
+  "initializations": [
+    9001,
+    9002
+  ],
+  "max_epoch": 120,
+  "checkpoint_every": 10,
+  "split_digests": {
+    "0": "76ce16d8d10bdc0bd8aa103d7ed02b7b620121b40e072ed338695bd115ca084e",
+    "1": "713fec23e7bcb631678061eacdf19e7577ab72db86cdc9ab196f6324b3638c0d",
+    "3": "610aa6a27d687b5c3c888fa7afbec9c5e7a55722290c1fae1e145b55edb39334",
+    "4": "94ffe871c8ab16aaca6d076cd2f32027c6a3d2af5b028f27bcd83b29d044b1a7"
+  },
+  "selection": "Lowest full spatial validation RMSE, earliest epoch on ties",
+  "aggregation": "Mean test RMSE over initializations within split, then arithmetic mean across splits"
+}

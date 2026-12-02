@@ -1,4 +1,6 @@
-# Reference results and provenance
+# Historical v1 reference artifacts
+
+These tables describe the first revision. The current manuscript results are in [the round-two reference archive](round2/README.md).
 
 These files are the saved outputs behind the controlled comparisons, including
 unfavorable outcomes. They are not new fits. Table numbers below refer to the
