@@ -1,4 +1,4 @@
-"""Reproduce the five analyses in the current manuscript, starting from the pinned public inputs."""
+"""Reproduce the six analyses in the current manuscript, starting from the pinned public inputs."""
 import argparse
 import json
 import os
@@ -8,8 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 V1_STAGES = ("controls", "tuning", "spatial", "gateways", "counts")
-STAGES = ("selection", "terrain", "neural", "inference", "censoring")
-REQUIRES = {"selection": V1_STAGES, "terrain": (), "neural": (), "inference": ("controls", "spatial"),
+STAGES = ("selection", "geometry", "terrain", "neural", "inference", "censoring")
+REQUIRES = {"selection": V1_STAGES, "geometry": ("controls", "gateways"), "terrain": (), "neural": (), "inference": ("controls", "spatial", "tuning"),
             "censoring": ("controls",)}
 
 
@@ -42,7 +42,7 @@ def main():
         values = ["--output", output / stage]
         if stage == "selection":
             values.extend(["--base", base])
-        elif stage in ("inference", "censoring"):
+        elif stage in ("inference", "censoring", "geometry"):
             values.extend(["--v1", base])
         elif all((base / "controls" / f"r500_s{s}/assignments.npz").is_file() for s in (0, 1, 3, 4)):
             values.extend(["--assignments", base / "controls"])

@@ -1,0 +1,32 @@
+{
+  "500": {
+    "source_ids_sha256": "ef496fd75c1ced4bb474edfe88260fe64e982aa3a1c6d61c48a43c870f201075",
+    "test_source_ids_sha256": "1ea388b50842550666e692c819286d60dcefeeeb17fbe7599909e28e26d999cd",
+    "feasible": true,
+    "sizes": {
+      "train": 22839,
+      "validation": 4421,
+      "test": 14484
+    },
+    "occupied_tiles": {
+      "train": 176,
+      "validation": 29,
+      "test": 63
+    }
+  },
+  "1000": {
+    "source_ids_sha256": "9dbc4d312d3ca20483cdcb47b3d573804681c215814e809e8f9cc584783c4330",
+    "test_source_ids_sha256": "1ea388b50842550666e692c819286d60dcefeeeb17fbe7599909e28e26d999cd",
+    "feasible": false,
+    "sizes": {
+      "train": 3392,
+      "validation": 87,
+      "test": 14484
+    },
+    "occupied_tiles": {
+      "train": 40,
+      "validation": 5,
+      "test": 63
+    }
+  }
+}

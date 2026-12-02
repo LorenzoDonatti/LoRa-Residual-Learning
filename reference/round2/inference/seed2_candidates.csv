@@ -1,0 +1,9 @@
+stage,seed,config,validation_rmse_db,test_rmse_db,selected_rf,selected_xgboost,selected_knn
+controls,2,direct_height,7.433725095206004,7.9247373388442695,reference,reference,100
+controls,2,direct_height_anchor,7.4551226386069125,7.858669131532417,reference,reference,100
+controls,2,oh_height,7.606572746691871,7.731358001811651,reference,reference,100
+controls,2,ldpl_height,7.306126964217747,7.650114290135002,reference,reference,100
+tuning,2,direct_height,7.432455631553302,7.9251182329298935,regularized,regularized,100
+tuning,2,direct_height_anchor,7.473432022333304,7.834117899218984,regularized,regularized,100
+tuning,2,oh_height,7.645970546473482,7.716054175385521,regularized,regularized,100
+tuning,2,ldpl_height,7.2996745955536,7.611580785274124,regularized,regularized,100

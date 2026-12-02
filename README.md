@@ -15,7 +15,7 @@ The direct and residual ensembles each have two candidate configurations. Valida
 | Five disjoint spatial test folds, 500-m exclusion | 8.684 | 8.475 | +0.209 |
 | Eight held-out gateways, shared packets removed, 500-m exclusion | 8.881 | 9.178 | −0.297 |
 
-For the four split estimates at 500 m, the approximate dependence-adjusted 95% interval is −0.045 to +0.326 dB, with Holm-adjusted *p* = 0.380 across four radii. Separate paired checks examine receiver geometry, terrain and obstruction information, a multilayer perceptron, and sensitivity to recording successful receptions. [Round-two reference tables](reference/round2/README.md)
+At 500 m, the approximate overlap-corrected 95% interval is −0.045 to +0.326 dB for the reference tree settings (Holm-adjusted *p* = 0.380 across four radii) and −0.278 to +0.880 dB for the tuned sensitivity analysis. Including the fifth split feasible at 500 m gives mean gains of +0.167 and +0.303 dB, respectively. In a separate fixed-anchor comparison, giving both ensembles the gateway coordinates and link azimuth yields a gain of +0.744 dB on spatial splits and −0.642 dB on strict receiver holdouts. [Round-two reference tables](reference/round2/README.md)
 
 ## Reproduce the manuscript analyses
 
@@ -33,9 +33,10 @@ The runner downloads and checks the Bonn survey. On a fresh clone it first train
 | Stage | Analysis |
 |---|---|
 | `selection` | Select each family by validation error and fit the two missing candidates on each of the 180 count- and composition-matched development subsets. |
+| `geometry` | Compare direct and OH-residual ensembles with the same inputs across four spatial splits and eight strict receiver holdouts. Add gateway coordinates and link azimuth in successive steps. |
 | `terrain` | Compare identical inputs in both families as receiver coordinates, link angles, obstruction descriptors and the ITWOM prediction are added. The runner downloads two additional fingerprinted inputs. |
-| `neural` | Compare direct and OH-residual networks with paired initializations and spatial validation for epoch selection. |
-| `inference` | Compute dependence-adjusted intervals, Holm-adjusted tests, a training-only empirical semivariogram and a link-margin decision on received test links. |
+| `neural` | Compare direct and OH-residual networks with paired initializations. Spatial validation selects the architecture and epoch from two architectures and 120 epochs per run. |
+| `inference` | Compute overlap-corrected intervals, four-radius Holm tests, a training-only semivariogram and a link-margin decision. Fit the additional feasible split at 500 m under both tree budgets. |
 | `censoring` | Examine sensitivity to an assumed detection curve using weighted ensembles and a conditional detection likelihood. |
 
 For a single stage, run `python run_round2.py --stages neural` (or use another stage name). The neural and terrain stages can recreate their four split assignments directly. If the previous ensembles already exist elsewhere, supply `--v1 /path/to/revision_v1`.

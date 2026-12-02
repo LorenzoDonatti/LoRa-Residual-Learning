@@ -3,7 +3,7 @@ message: >-
   If you use these experiments, please cite the companion manuscript and the
   original Bonn dataset publication listed in README.md.
 type: software
-version: "reproducibility-v2"
+version: "reproducibility-v2.1"
 title: "When Does Residual Learning Improve LoRa Path-Loss Prediction?"
 authors:
   - family-names: Donatti
